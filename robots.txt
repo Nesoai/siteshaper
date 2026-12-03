@@ -1,0 +1,5 @@
+# NESO HQ LLC · siteshaper.nesohq.com · search engines and AI answer engines are welcome (3 Dec 2026)
+User-agent: *
+Allow: /
+
+Sitemap: https://siteshaper.nesohq.com/sitemap.xml

@@ -360,7 +360,7 @@ var ASK_URL = "https://calendar.app.google/k46Yrcp2qFVCxojA9";
    public, anyone can take a slot without paying, and collecting afterwards
    means chasing people who have already had the value. Paste the Gumroad
    product URL below and the button switches automatically. */
-var ASK_PAY_URL = "https://nesohq.gumroad.com/l/gugtzc";
+var ASK_PAY_URL = "https://nesohq.gumroad.com/l/gugtzc?wanted=true";
 (function(){
   var el=document.getElementById('askc'), b=document.getElementById('askcBtn');
   if(!el) return;
@@ -442,15 +442,15 @@ var ASK_PAY_URL = "https://nesohq.gumroad.com/l/gugtzc";
 
 <script>
 /* ============ SITESHAPER v1.0 (Phase A) ============ */
-const TOOL_BUY="https://nesohq.gumroad.com/l/qjwvgl", TOOL_LIVE=true; // SiteShaper Pro on its own, $19 a month, all three levels (a principal, 4 Dec 2026); published 4 Dec 2026 after a principal's yes
-const PASS_BUY="https://nesohq.gumroad.com/l/niyhs"; // the Tools Pro pass: all three levels and Pro in all eight NESO tools
+const TOOL_BUY="https://nesohq.gumroad.com/l/qjwvgl?wanted=true", TOOL_LIVE=true; // SiteShaper Pro on its own, $19 a month, all three levels (a principal, 4 Dec 2026); published 4 Dec 2026 after a principal's yes
+const PASS_BUY="https://nesohq.gumroad.com/l/niyhs?wanted=true"; // the Tools Pro pass: all three levels and Pro in all eight NESO tools
 const PASS_PRICE=Date.now()<Date.parse("2027-01-01T00:00:00-06:00")?"$29 a month":"$59 a month"; // the pass is $59 a month from 1 Jan 2027; December members keep their price
 const BUY_DESIGN=TOOL_LIVE?TOOL_BUY:PASS_BUY, BUY_EDITOR=BUY_DESIGN, BUY_INTEL=BUY_DESIGN;
 const SITE_DATA="https://neso-site-data.nesoai-us.workers.dev/site";
 const PRICE_TXT=TOOL_LIVE?"in SiteShaper Pro":"in the Tools Pro pass";
 const PRICE_EDITOR=PRICE_TXT;
 const PRICE_INTEL=PRICE_TXT;
-const BUY_INTEL_SUB="https://nesohq.gumroad.com/l/niyhs"; // monthly option — set as Gumroad membership tier on same product or separate
+const BUY_INTEL_SUB="https://nesohq.gumroad.com/l/niyhs?wanted=true"; // monthly option — set as Gumroad membership tier on same product or separate
 const NESO_CTA="https://neso-queue.nesoai-us.workers.dev/form/intake?track=re&services="+encodeURIComponent("Development Feasibility (Standard)")+"&credits=12&source=siteshaper";
 
 const $=id=>document.getElementById(id);

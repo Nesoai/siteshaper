@@ -192,21 +192,91 @@ footer{border-top:1px solid var(--line);padding:20px 18px;font-size:12px;color:v
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SiteShaper", "applicationCategory": "DesignApplication", "operatingSystem": "Any (web browser)", "url": "https://siteshaper.nesohq.com/", "description": "Lot in, scheme book out: site plan with setbacks, schematic floor plates with real proportions, and the numbers table. Free and watermarked in your browser; the Tools Pro pass (all eight NESO tools) adds the scheme book and editor.", "browserRequirements": "Runs in any modern browser. No account required.", "publisher": {"@type": "Organization", "name": "NESO", "url": "https://nesohq.com/", "telephone": "+1-901-295-0322"}, "offers": [{"@type": "Offer", "name": "SiteShaper (free)", "price": "0", "priceCurrency": "USD", "description": "The complete analysis with your own numbers, in the browser, with no account."}, {"@type": "Offer", "name": "NESO Tools Pro pass", "price": "29", "priceCurrency": "USD", "url": "https://nesohq.gumroad.com/l/niyhs", "description": "Pro in all eight NESO tools, $29 a month; cancel any month."}], "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many units or how much building actually fits on my lot?", "acceptedAnswer": {"@type": "Answer", "text": "Buildable area is the lot minus front, side and rear setbacks, then limited by lot coverage, height, parking and any easements. Zoning density is a ceiling, not a promise — parking and setbacks bind first on most infill lots. SiteShaper draws the envelope so the constraint that binds is visible rather than assumed."}}, {"@type": "Question", "name": "What is a schematic site plan?", "acceptedAnswer": {"@type": "Answer", "text": "A scaled drawing showing the lot, its setbacks, the building footprint, access and parking — enough to test whether a program fits and to start a conversation with a planner. It is not a construction document and carries no engineering, which is why it is the right thing to produce before hiring anyone."}}, {"@type": "Question", "name": "How do setbacks change what I can build?", "acceptedAnswer": {"@type": "Answer", "text": "They shrink the buildable rectangle from every side that has one, and on a narrow lot the side setbacks usually decide the answer before density does. A 50-foot lot with 10-foot side setbacks leaves 30 feet of width, which caps the plan depth of every room behind it."}}, {"@type": "Question", "name": "Can I get floor plans without hiring an architect first?", "acceptedAnswer": {"@type": "Answer", "text": "You can get schematic plates that show room sizes, adjacencies and proportions — useful for testing a program and pricing a scope. You cannot get drawings you can build from. Every SiteShaper plate is marked schematic and not for construction, and a licensed professional still has to take it from there."}}]}</script>
 <script type="application/ld+json" id="neso-family-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://nesohq.com/#org", "name": "NESO", "legalName": "NESO HQ LLC", "url": "https://nesohq.com/", "sameAs": ["https://now.nesohq.com/", "https://brief.nesohq.com/", "https://contractors.nesohq.com/", "https://agents.nesohq.com/", "https://nonprofits.nesohq.com/", "https://communities.nesohq.com/", "https://deltacircle.nesohq.com/", "https://partners.nesohq.com/", "https://birdseye.nesohq.com/", "https://grantfit.nesohq.com/", "https://planforge.nesohq.com/", "https://marketfit.nesohq.com/", "https://marketscope.nesohq.com/", "https://buildbrief.nesohq.com/", "https://siteshaper.nesohq.com/", "https://capstack.nesohq.com/", "https://proforma.nesohq.com/", "https://nuggie.nesohq.com/", "https://www.youtube.com/@nesonow", "https://nesohq.gumroad.com/"]}, {"@type": "WebSite", "@id": "https://siteshaper.nesohq.com/#website", "url": "https://siteshaper.nesohq.com/", "name": "SiteShaper", "publisher": {"@id": "https://nesohq.com/#org"}, "isPartOf": {"@type": "WebSite", "@id": "https://nesohq.com/#website", "url": "https://nesohq.com/", "name": "NESO"}}]}</script>
+<style id="v2">
+/* SiteShaper v3.0 (Mallory, 24 Dec 2026: "update the next tool that needs it", the same update as the other tools): the
+   light theme, the scheme first, your lot and program beside it, three next steps with free help, the floor plates open
+   and the site screen and numbers one tap away, Share, and the dark Pro box. */
+:root{--bg:#f7f5f0;--panel:#fbfaf7;--card:#ffffff;--line:#e4ded3;--ink:#20242b;--dim:#5c6672;--faint:#8a94a0;--blue:#1d4ed8;--green:#15803d;--teal:#0f766e;--gold:#b7791f;--bad:#b91c1c;--sky:#0369a1}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.probar{display:none!important}
+header{background:#14202b;border-bottom:none;color:#fff}
+header #logo{color:#fff}#logo b{color:#93c5fd}#logo .byneso{color:#9aa6b4}.byneso a{color:#cbd5df}
+.hsub{color:#c9d3dc;font-size:13px;margin-left:8px}
+@media(max-width:760px){.hsub{display:none}}
+header .pill{background:transparent;color:#e7edf2;border-color:rgba(255,255,255,.25)}
+header .pill.pro{background:#60a5fa;color:#08162e;border-color:#60a5fa}
+header .pill.prodone{background:transparent;color:#93c5fd;border-color:#60a5fa}
+#app{grid-template-columns:minmax(0,1fr) 380px;max-width:1240px;margin-top:22px}
+#out{order:1;min-width:0}#inputs{order:2;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;box-shadow:0 1px 3px rgba(20,30,40,.05)}
+@media(max-width:920px){#app{grid-template-columns:minmax(0,1fr)}#inputs{position:static;max-height:none;order:0}}
+.ph{font-family:Fraunces,Georgia,serif;font-size:22px;margin-bottom:2px}.phs{color:var(--dim);font-size:13px;margin-bottom:12px}
+.exbtn{border:1px solid #bfdbfe;background:#eff6ff;color:#1e40af}.exbtn:hover{background:#dbeafe}
+.exbanner{background:#eaf6f2;border-color:#a8d9cb}
+.seg.on{border-color:#2563eb;color:#1e40af;background:#eff6ff}
+#runBtn{background:#14202b;color:#fff}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:18px;box-shadow:0 1px 3px rgba(20,30,40,.05)}
+.shd{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.shd>div:first-child{flex:1 1 360px;min-width:0}.shd .sr2{flex:0 0 auto}
+.sk{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
+.sn{font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.15;margin:4px 0 2px}
+.sp{font-size:13px;color:var(--dim)}
+.sv{font-size:13.5px;color:var(--ink);margin-top:10px;max-width:70ch}.sv b{color:#14202b}
+.sr2{text-align:right}.ts{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;line-height:1.1;margin-top:4px}.tb{font-weight:700;font-size:13px;margin-top:2px}
+.tb.ok{color:#15803d}.tb.warn{color:#b45309}.tb.bad{color:#b91c1c}
+.plan{margin-top:18px;padding-top:14px;border-top:2px solid #14202b}
+.plan .planwrap{margin-top:10px}
+.plan .planwrap svg{max-height:540px;width:auto;max-width:100%}
+.flag{background:#fdf6e7;border-color:#efd39a}.flag b{color:#92400e}.flag.err{background:#fdecec;border-color:#f0b4b4}
+.smet{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+.smet b{display:block;font-size:15px;margin-top:3px}.smet .sm{font-size:12px;color:var(--dim)}
+@media(max-width:600px){.smet{grid-template-columns:1fr 1fr}.shd .sr2{text-align:left}.sheet{padding:20px 18px}}
+.steps{background:#eef4fe;border-radius:12px;padding:14px 16px;margin-top:16px}
+.steps ol{margin:8px 0 0 18px;font-size:13.5px}.steps li{margin:6px 0}.steps a{color:#1d4ed8}
+.help{margin-top:10px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.help b{font-size:11.5px;color:var(--dim)}
+.help a{color:#1d4ed8;text-decoration:none;font-weight:600}.help a:hover{text-decoration:underline}
+details.fold{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+details.fold>summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"\25BE";color:var(--faint);transition:transform .15s}details.fold[open]>summary::after{transform:rotate(180deg)}
+details.fold>summary small{font-weight:500;color:var(--dim);font-size:12px;margin-left:8px;margin-right:auto}
+.sheet .card{background:none;border:0;border-radius:0;padding:0;margin:14px 0 0}
+.sheet .card h4{color:var(--dim);letter-spacing:.04em;text-transform:none;font-size:12.5px}
+.lockover{background:rgba(255,255,255,.82)}
+.wm span{color:rgba(30,64,175,.10)}
+.edtb button.pri{color:#fff}
+.locknote{font-size:12.5px;color:var(--dim);margin-top:10px}.locknote button{background:none;border:0;color:#1e40af;font-weight:700;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.pribtn{background:#14202b;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.sbtns{margin-top:18px}.sbtns .smallbtn{border-radius:9px}
+.snote{font-size:11.5px;color:var(--faint);margin-top:12px}
+.procta{background:#14202b;color:#dfe6ec;border-radius:14px;padding:18px 20px;margin-bottom:16px;font-size:13.5px}
+.procta b{color:#93c5fd}
+.procta ul{margin:8px 0 0 18px;font-size:13px;color:#c9d3dc}.procta li{margin:3px 0}
+.ctab{background:#60a5fa;color:#08162e;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;text-decoration:none;display:inline-block;margin-top:10px}
+.ctac{background:transparent;color:#dfe6ec;border:0;text-decoration:underline;font-size:12.5px;cursor:pointer;font-family:inherit;padding:4px 0;margin-right:12px}
+.ctac.w{background:#fff;color:#14202b;text-decoration:none;border-radius:999px;padding:7px 14px;font-weight:700}
+.cta-neso{background:#fff}.cta-neso a{background:#14202b;color:#fff}
+details.more{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}details.more>summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--dim)}
+#modal{background:rgba(20,32,43,.55)}
+#tourCard{box-shadow:0 18px 50px -12px rgba(20,32,43,.35)}#tourCard .tbtns button.pri{background:#14202b;border-color:#14202b;color:#fff}
+.askc{max-width:1208px;margin:26px auto;box-sizing:border-box}
+@media print{.procta,.sbtns,.help,.locknote,.askc,#watch,#answers{display:none!important}.sheet{box-shadow:none;border:0;padding:0}details.fold>*{display:block!important}details.fold>summary::after{display:none}}
+</style>
 </head>
 <body>
 <header>
   <div id="logo"><svg width="25" height="25" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="3.5 2.5"/><rect x="10" y="12" width="13" height="11" fill="rgba(96,165,250,.22)" stroke="#60a5fa" stroke-width="1.8"/></svg><span class="lgwrap"><span>Site<b>Shaper</b></span><span class="byneso"><a href="https://nesohq.com/" target="_blank" rel="noopener">by NESO</a></span></span></div>
+  <span class="hsub">What fits on the lot? A site plan, floor plates and the numbers, in minutes.</span>
   <div class="hsp"></div>
   <button class="pill" id="tourBtn" title="Replay the 60-second tour">&#127891; Tour</button>
   <button class="pill pro" id="proBtn">Unlock full access</button>
 </header>
 
-<div class="tagline">
+<div class="tagline sr">
   <h1>From lot to <em>scheme book.</em></h1>
   <p>Enter your lot, setbacks, and program &mdash; SiteShaper draws the site plan, generates schematic floor plates (with <b>MEP locations</b> on single-family), and assembles a printable scheme book your architect can review, redline, and build from. <b>Schematic design intent &mdash; not construction documents.</b></p>
 </div>
 
-<div class="flow" aria-label="How SiteShaper works">
+<div class="flow sr" aria-label="How SiteShaper works">
   <div class="fstep"><div class="fn">1</div><div class="ft"><b>Shape the site</b><span>Lot dimensions, setbacks, and where the building sits &mdash; the envelope draws itself.</span></div></div>
   <div class="farrow">&rarr;</div>
   <div class="fstep"><div class="fn">2</div><div class="ft"><b>Set the program</b><span>Single-family, townhomes, or multifamily &mdash; beds, units, stories, parking.</span></div></div>
@@ -217,13 +287,9 @@ footer{border-top:1px solid var(--line);padding:20px 18px;font-size:12px;color:v
 <div class="probar" id="probar"></div>
 <div id="app">
   <div id="inputs">
-    <button class="exbtn" id="exBtn">&#9654; Load an example &mdash; see a finished scheme first</button>
+    <h2 class="ph">Describe the lot and the program</h2><p class="phs">Type your numbers; the scheme draws itself as you go.</p>
+    <button class="exbtn" id="exBtn">Load an example and see a finished scheme</button>
     <div class="exbanner" id="exBanner"><b>Juniper Court</b> &mdash; a two-story 4-bed/2.5-bath with a 2-car garage on a 62&times;125 lot. Explore the plates and MEP markers, then reshape it into your project.</div>
-
-    <label class="lbl">Project name</label>
-    <input class="tin" id="pname" placeholder="e.g. Juniper Court">
-    <label class="lbl">Address</label>
-    <input class="tin" id="paddr" placeholder="Street address, city, ST (optional)">
 
     <label class="lbl">Project type</label>
     <div class="segrow" id="typeRow"></div>
@@ -312,6 +378,14 @@ footer{border-top:1px solid var(--line);padding:20px 18px;font-size:12px;color:v
       <div><input class="tin" id="pratio" type="number" value="2" min="0" max="4" step="0.5"><div class="mini">Spaces per unit / home</div></div>
       <div><div class="segrow" id="parkRow" style="margin-top:0"></div><div class="mini">Layout</div></div>
     </div>
+
+    <details class="more" id="moreBox"><summary>More details (optional)</summary>
+    <label class="lbl" for="pname">Project name</label>
+    <input class="tin" id="pname" placeholder="e.g. Juniper Court" maxlength="80">
+    <label class="lbl" for="paddr">Address</label>
+    <input class="tin" id="paddr" placeholder="Street address, city, ST" maxlength="120">
+    <div class="mini">The address runs the site screen (flood, slope, seismic, wetlands, soils, disaster history).</div>
+    </details>
 
     <label class="lbl">Building placement</label>
     <div class="two">
@@ -432,7 +506,7 @@ var ASK_PAY_URL = "https://nesohq.gumroad.com/l/gugtzc?wanted=true";
 </dl>
 <p class="nqa-foot">SiteShaper is free to run in your browser with no account, and it installs — see below to put it on your phone or desktop.  Pro is $19 a month on its own, or comes with the Tools Pro pass for all eight NESO tools (nesohq.com/tools-pro): it adds the printable exhibit, editing and depth, and you can cancel any month. Built by <a href="https://nesohq.com/">NESO</a>, an advisory and tools practice for business and real estate. Questions: <a href="https://neso-queue.nesoai-us.workers.dev/form/intake?source=tool-siteshaper">send them here</a>.</p>
 </section>
-<footer><span class="np">SiteShaper &middot; v2.15 &middot; &copy; 2026 NESO &mdash; all rights reserved &middot; <a href="https://neso-queue.nesoai-us.workers.dev/form/feedback?source=siteshaper" target="_blank" rel="noopener">Feedback</a> &middot; </span>Schematic design intent only &mdash; review with licensed professionals. Works with <a href="https://buildbrief.nesohq.com/">BuildBrief</a> + <a href="https://proforma.nesohq.com/">ProForma</a>.<nav class="neso-family" aria-label="More NESO sites" style="flex-basis:100%;width:100%;margin-top:8px;font-size:12px;line-height:1.8;opacity:.85">Part of <a href="https://nesohq.com/">NESO</a> · <a href="https://birdseye.nesohq.com/">Bird's Eye</a> · <a href="https://grantfit.nesohq.com/">GrantFit</a> · <a href="https://planforge.nesohq.com/">PlanForge</a> · <a href="https://marketfit.nesohq.com/">MarketFit</a> · <a href="https://marketscope.nesohq.com/">MarketScope</a> · <a href="https://buildbrief.nesohq.com/">BuildBrief</a> · <a href="https://capstack.nesohq.com/">CapStack</a> · <a href="https://proforma.nesohq.com/">ProForma</a> · <a href="https://now.nesohq.com/">NESO Now</a> · <a href="https://brief.nesohq.com/">The NESO Brief</a></nav></footer>
+<footer><span class="np">SiteShaper &middot; v3.0 &middot; &copy; 2026 NESO &mdash; all rights reserved &middot; <a href="https://neso-queue.nesoai-us.workers.dev/form/feedback?source=siteshaper" target="_blank" rel="noopener">Feedback</a> &middot; </span>Schematic design intent only &mdash; review with licensed professionals. Works with <a href="https://buildbrief.nesohq.com/">BuildBrief</a> + <a href="https://proforma.nesohq.com/">ProForma</a>.<nav class="neso-family" aria-label="More NESO sites" style="flex-basis:100%;width:100%;margin-top:8px;font-size:12px;line-height:1.8;opacity:.85">Part of <a href="https://nesohq.com/">NESO</a> · <a href="https://birdseye.nesohq.com/">Bird's Eye</a> · <a href="https://grantfit.nesohq.com/">GrantFit</a> · <a href="https://planforge.nesohq.com/">PlanForge</a> · <a href="https://marketfit.nesohq.com/">MarketFit</a> · <a href="https://marketscope.nesohq.com/">MarketScope</a> · <a href="https://buildbrief.nesohq.com/">BuildBrief</a> · <a href="https://capstack.nesohq.com/">CapStack</a> · <a href="https://proforma.nesohq.com/">ProForma</a> · <a href="https://now.nesohq.com/">NESO Now</a> · <a href="https://brief.nesohq.com/">The NESO Brief</a></nav></footer>
 <div id="modal"><div id="mcard"><button class="closex" id="mClose">&times;</button><h2 id="mTitle"></h2><div id="mBody"></div></div></div>
 <div id="toast"></div>
 <div id="tourCard" role="dialog" aria-label="Guided tour">
@@ -589,17 +663,17 @@ function sitePlan(M){
   s+=T(X(M.sbS)+4,Y(M.sbF)+11,'BUILDABLE ENVELOPE',{z:7.5,f:'#60a5fa'});
   // building
   s+=R(X(M.bx),Y(M.by),M.bw*sc,M.bd*sc,{f:'rgba(96,165,250,.16)',s:'#60a5fa',sw:1.8});
-  s+=T(X(M.bx)+M.bw*sc/2,Y(M.by)+M.bd*sc/2-4,esc(M.label),{a:'middle',z:9.5,f:'#cfe3ff',w:700});
+  s+=T(X(M.bx)+M.bw*sc/2,Y(M.by)+M.bd*sc/2-4,esc(M.label),{a:'middle',z:9.5,f:'#1e3a8a',w:700});
   s+=T(X(M.bx)+M.bw*sc/2,Y(M.by)+M.bd*sc/2+8,M.stories+(M.stories>1?' stories':' story')+' \u00b7 '+fk(M.foot)+' SF footprint',{a:'middle',z:8,f:'#96a6b6'});
   // parking
   if(PARK==='surface'&&M.parkDepth>0){
     const py=M.by+M.bd+4;
     s+=R(X(M.bx),Y(py),M.bw*sc,Math.min(M.parkDepth,(M.lotD-M.sbR)-py)*sc,{f:'rgba(234,179,8,.10)',s:'#eab308',sw:1,d:'4 3'});
-    s+=T(X(M.bx)+M.bw*sc/2,Y(py)+12,'SURFACE PARKING \u00b7 '+M.stalls+' stalls',{a:'middle',z:8,f:'#d9b44a'});
+    s+=T(X(M.bx)+M.bw*sc/2,Y(py)+12,'SURFACE PARKING \u00b7 '+M.stalls+' stalls',{a:'middle',z:8,f:'#92400e'});
   } else if(PARK==='drive'){
     const dw=Math.min(20,M.garW||16), dx=M.bx+(M.garW? (M.bw-M.garW): (M.bw-dw)/2);
     s+=R(X(dx),Y(0),(M.garW||dw)*sc,M.by*sc,{f:'rgba(234,179,8,.10)',s:'#eab308',sw:1,d:'4 3'});
-    s+=T(X(dx)+((M.garW||dw)*sc)/2,Y(0)+M.by*sc/2,'DRIVE',{a:'middle',z:8,f:'#d9b44a',r:90});
+    s+=T(X(dx)+((M.garW||dw)*sc)/2,Y(0)+M.by*sc/2,'DRIVE',{a:'middle',z:8,f:'#92400e',r:90});
   }
   // dims
   s+=T(X(M.lotW/2),H-6,M.lotW+"' frontage",{a:'middle',z:8.5});
@@ -1576,8 +1650,8 @@ function mfPlate(M,floor,showMEP){
 function run(){
   const M=model();
   const out=$('results');
-  const nm=($('pname').value||'').trim()||'Untitled scheme';
-  if(!M.lotW||!M.lotD){out.innerHTML='<div class="card"><h4>Waiting on the lot</h4><p style="color:var(--dim);font-size:13.5px">Enter lot width and depth &mdash; or load the example &mdash; and the site plan draws itself here.</p></div>';return;}
+  const nm=($('pname').value||'').trim()||'Your scheme';
+  if(!M.lotW||!M.lotD){out.innerHTML='<div class="sheet"><div class="sk">Scheme book</div><h1 class="sn">Waiting on the lot</h1><p class="sp">Enter the lot width and depth, or load the example, and the site plan draws itself here.</p></div>';return;}
 
   const flags=M.flags.map(f=>`<div class="flag ${f.t==='err'?'err':''}">${f.m}</div>`).join('');
 
@@ -1654,27 +1728,74 @@ function run(){
       <div class="lockover" style="position:absolute"><b>&#128274; Site Intelligence \u2014 ${PRICE_INTEL}</b><span>Type the address, click once, and screen all six layers \u2014 each linked to its official source.</span><button class="lockbtn" style="background:var(--teal);color:#04211a" onclick="openPro()">Unlock Site Intelligence</button></div></div>
     </div>`;
 
-  out.innerHTML=`
-    <div class="card"><h4>Site plan <span class="sub">${esc(nm)}${$('paddr').value?(' \u00b7 '+esc($('paddr').value)):''}</span></h4>
-      <div class="planwrap">${sitePlan(M)}</div>
-      ${flags}
+  /* v3.0: the scheme first */
+  const errs=M.flags.filter(f=>f.t==='err'), warns=M.flags.filter(f=>f.t!=='err');
+  const tone=errs.length?'bad':(warns.length?'warn':'ok');
+  const tName={sfh:'Single-family home',th:'Townhouse row',mf:'Multifamily building'}[TYPE];
+  const big=TYPE==='sfh'?fk(M.gsf)+' SF':(M.units+' '+(M.units===1?'home':'homes'));
+  const tsub=errs.length?'doesn\u2019t fit the lot yet':(warns.length?(warns.length===1?'1 thing to check':warns.length+' things to check'):'fits the buildable area');
+  const vh=errs.length?'It doesn\u2019t fit yet.':(warns.length?'It fits, with '+(warns.length===1?'one thing':'a few things')+' to check.':'It fits the lot.');
+  const vp=`A ${Math.round(M.bw)}' \u00d7 ${Math.round(M.bd)}' footprint inside a ${Math.round(M.envW)}' \u00d7 ${Math.round(M.envD)}' buildable area: ${Math.round(M.cov*100)}% lot coverage, ${fk(M.gsf)} SF over ${M.stories} ${M.stories>1?'stories':'story'}, FAR ${M.far.toFixed(2)}.`;
+  const prof=[tName, `${M.lotW}' \u00d7 ${M.lotD}' lot`, TYPE==='sfh'?($('beds').value+' bed, '+$('baths').value+' bath'):(M.units+' units'), $('paddr').value.trim()?esc($('paddr').value.trim()):''].filter(Boolean).join(' &middot; ');
+  const steps=[];
+  if(errs.length) steps.push(['Make it fit',errs[0].m.replace(/<[^>]+>/g,'')+' Shrink the program, add a story, or move the building, and watch the site plan.']);
+  steps.push(['Confirm the real setbacks','The setbacks here are your entry. Look them up in the zoning code for the lot (front, side, rear, height and coverage) before anyone draws further.']);
+  if($('paddr').value.trim()) steps.push(['Screen the site','Check the FEMA flood map, wetlands and soils for the address'+(S.intel?' with the site screen below.':': the free links below cover each one.')]);
+  else steps.push(['Add the address','Put the address under More details so the scheme and the site screen describe the real lot.']);
+  steps.push(['Write the intent brief','Carry this program into <a href="https://buildbrief.nesohq.com/" target="_blank" rel="noopener">BuildBrief</a> so your architect gets the goals with the plan.']);
+  steps.push(['Run the numbers','Put the homes and the cost into <a href="https://proforma.nesohq.com/" target="_blank" rel="noopener">ProForma</a> to see whether it pays.']);
+  steps.length=3;
+  const HELP=[['Zoning codes (Municode)','https://library.municode.com/'],['FEMA flood maps','https://msc.fema.gov/portal/home'],['USDA Web Soil Survey','https://websoilsurvey.nrcs.usda.gov/'],['USFWS Wetlands Mapper','https://www.fws.gov/program/national-wetlands-inventory/wetlands-mapper']];
+  if(window.FOLDS===undefined) window.FOLDS={plates:true,intel:false,nums:false};
+  const fold=(k,title,small,body)=>`<details class="fold" data-k="${k}" ${FOLDS[k]?'open':''}><summary>${title}<small>${small}</small></summary>${body}</details>`;
+  const procta=!S.pro?`<div class="procta"><p><b>Hand your architect the whole scheme.</b> SiteShaper Pro adds three levels in one:</p>
+    <ul><li><b>Design:</b> the MEP locations and the printable scheme book</li><li><b>Layout Editor:</b> drag rooms, exact dimensions, L-shapes, add and rename rooms</li><li><b>Site Intelligence:</b> the six-layer federal site screen from the address</li></ul>
+    <div class="rowbtns">${TOOL_LIVE?`<a class="ctab" href="${TOOL_BUY}" target="_blank" rel="noopener">Get SiteShaper Pro &mdash; $19 a month &rarr;</a>`:''}<a class="ctab" href="${PASS_BUY}" target="_blank" rel="noopener">Or get all eight tools &mdash; ${PASS_PRICE} &rarr;</a></div>
+    <div class="rowbtns" style="margin-top:8px"><button class="ctac" onclick="openPro()">Compare the options</button><button class="ctac w" onclick="openPro()">I have a code</button></div></div>`:'';
+  out.innerHTML=`<div class="sheet" id="sheet">
+    <div class="shd"><div><div class="sk">Scheme book, updates as you type</div><h1 class="sn">${esc(nm)}</h1><div class="sp">${prof}</div><p class="sv"><b>${vh}</b> ${vp}</p></div>
+      <div class="sr2"><div class="sk">${TYPE==='sfh'?'Gross area':'The program'}</div><div class="ts">${big}</div><div class="tb ${tone}">${tsub}</div></div></div>
+    <div class="plan"><div class="sk">Site plan</div><div class="planwrap">${sitePlan(M)}</div>${flags}</div>
+    <div class="smet">
+      <div><div class="sk">Buildable area</div><b>${Math.round(M.envW)}' \u00d7 ${Math.round(M.envD)}'</b><div class="sm">${fk(M.envW*M.envD)} SF inside setbacks</div></div>
+      <div><div class="sk">Footprint</div><b>${fk(M.foot)} SF</b><div class="sm">${Math.round(M.bw)}' \u00d7 ${Math.round(M.bd)}'</div></div>
+      <div><div class="sk">Lot coverage</div><b>${Math.round(M.cov*100)}%</b><div class="sm">of ${fk(M.lotW*M.lotD)} SF</div></div>
+      <div><div class="sk">Gross area</div><b>${fk(M.gsf)} SF</b><div class="sm">${M.stories} ${M.stories>1?'stories':'story'}, ~${M.stories*11+4} ft tall</div></div>
+      <div><div class="sk">Density</div><b>${M.dua?M.dua.toFixed(1):'&mdash;'}</b><div class="sm">homes an acre, FAR ${M.far.toFixed(2)}</div></div>
+      <div><div class="sk">Parking</div><b>${M.stalls}</b><div class="sm">${PARK==='drive'?'driveway':'surface'} spaces, ~${fk(M.parkSF)} SF</div></div>
     </div>
-    ${intelCard}
-    ${mepToggle}
-    ${plates}
-    <div class="card"><h4>The numbers</h4>${numbers}
-      <p class="mini" style="margin-top:9px">Schematic yields from standard planning assumptions \u2014 confirm all areas, heights, and requirements with your design professionals and local code.</p></div>
-    <div class="rowbtns">
-      <button class="smallbtn" id="printBtn">&#128424; Print scheme book ${S.pro?'':'&#128274;'}</button>
-      <a class="smallbtn" href="https://buildbrief.nesohq.com/" target="_blank" rel="noopener">&#128203; Write the intent brief (BuildBrief)</a>
-      <a class="smallbtn" href="https://proforma.nesohq.com/" target="_blank" rel="noopener">&#128200; Run the numbers (ProForma)</a>
-    </div>
-    <div class="cta-neso"><p><b>Want planner eyes on the scheme?</b> NESO&rsquo;s feasibility practice \u2014 urban planners and an engineer who speak fluent architect \u2014 pressure-tests the program, zoning path, and numbers before you spend design fees.</p><a href="${NESO_CTA}" target="_blank" rel="noopener">Have NESO review it &rarr;</a></div>`;
-
+    <div class="steps"><div class="sk">Your next three steps this week</div><ol>${steps.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('')}</ol>
+      <div class="help"><b>Free help:</b>${HELP.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</div></div>
+    ${fold('plates','Floor plates',nPlates+(nPlates>1?' floors':' floor')+(S.pro?', with the MEP layer':''),mepToggle+plates)}
+    ${fold('intel','Site screen','flood, slope, seismic, wetlands, soils, disasters',intelCard)}
+    ${fold('nums','The numbers table','for your architect',`<div class="card">${numbers}<p class="mini" style="margin-top:9px">Schematic yields from standard planning assumptions; confirm every area, height and requirement with your design professionals and local code.</p></div>`)}
+    <div class="rowbtns sbtns"><button class="pribtn" id="printBtn">Print the scheme book${S.pro?'':' (Pro)'}</button><button class="smallbtn" id="shareBtn">Share</button></div>
+    <div class="snote">Prepared with SiteShaper by NESO. Schematic design intent only: not architectural, engineering or MEP design, and not for permitting or construction.</div>
+  </div>
+  ${procta}
+  <div class="cta-neso"><p><b>Want planner eyes on the scheme?</b> NESO&rsquo;s feasibility practice, urban planners and an engineer who speak fluent architect, pressure-tests the program, the zoning path and the numbers before you spend design fees.</p><a href="${NESO_CTA}" target="_blank" rel="noopener">Have NESO review it &rarr;</a></div>`;
+  out.querySelectorAll('details.fold').forEach(d=>d.addEventListener('toggle',()=>{FOLDS[d.dataset.k]=d.open;}));
+  $('shareBtn').onclick=()=>{const u=shareLink();if(navigator.share){navigator.share({title:'SiteShaper: '+nm,url:u}).catch(()=>{});}else{try{navigator.clipboard.writeText(u).then(()=>toast('Link copied: it opens this scheme'),()=>prompt('Copy this link',u));}catch(e){prompt('Copy this link',u);}}};
   $('printBtn').onclick=()=>{ if(!S.pro) return openPro('The printable scheme book is part of full access:'); window.print(); };
   if(EDIT.on&&TYPE==='sfh') bindEditor(EDIT.floor);
   proUI();
 }
+/* Share (v3.0): a link that opens this lot and program; the address and any custom room layout stay on this device */
+const SHARE_IDS=['lotW','lotD','sbF','sbS','sbR','beds','baths','sfhStories','sfhSF','shapeIn','vaultIn','thUnits','thBeds','mSt','m1','m2','m3','mfStories','pratio','offF','offS'];
+function shareLink(){
+  const q=new URLSearchParams({t:TYPE,g:GAR,k:PARK});
+  SHARE_IDS.forEach(id=>{const e=$(id);if(e&&e.value!=='')q.set(id,e.value);});
+  const n=($('pname').value||'').trim(); if(n)q.set('n',n);
+  return location.origin+location.pathname+'?'+q.toString();
+}
+(function readLink(){try{const q=new URLSearchParams(location.search);if(!q.get('t')||!q.get('lotW'))return;
+  setTimeout(()=>{
+    if(TYPES.some(x=>x[0]===q.get('t')))TYPE=q.get('t'); if(GARS.some(x=>x[0]===q.get('g')))GAR=q.get('g'); if(PARKS.some(x=>x[0]===q.get('k')))PARK=q.get('k');
+    segInit('typeRow',TYPES,()=>TYPE,v=>TYPE=v); segInit('garRow',GARS,()=>GAR,v=>GAR=v); segInit('parkRow',PARKS,()=>PARK,v=>PARK=v); onType();
+    SHARE_IDS.forEach(id=>{const v=q.get(id),e=$(id);if(v===null||!e)return;if(e.tagName==='SELECT'){if([...e.options].some(o=>o.value===v))e.value=v;}else if(isFinite(+v))e.value=+v;});
+    if(q.get('n'))$('pname').value=q.get('n').slice(0,80);
+    run();},0);
+}catch(e){}})();
 function toggleMEP(){ if(!S.pro) return openPro('The MEP location layer is part of full access:'); S.mep=!S.mep; save(); run(); }
 
 /* ============ SITE INTELLIGENCE ============ */
@@ -1776,7 +1897,7 @@ function openPro(msg){
 }
 function proUI(){
   const owned=[S.pro&&'Design',S.editor&&'Editor',S.intel&&'Intel'].filter(Boolean);
-  $('proBtn').textContent=owned.length?('\u2713 '+owned.join(' + ')):'Unlock levels';
+  $('proBtn').textContent=owned.length?('\u2713 '+owned.join(' + ')):(TOOL_LIVE?'Pro \u00b7 $19 a month':'Unlock levels');
   $('proBtn').className='pill '+(owned.length?'prodone':'pro');
   const pb=document.getElementById('probar');
   if(pb){
